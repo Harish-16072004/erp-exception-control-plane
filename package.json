@@ -1,0 +1,15 @@
+{
+  "name": "erp-exception-control-plane",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.6.5",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev:console": "pnpm --filter web-console dev",
+    "build:console": "pnpm --filter web-console build",
+    "legacy:reconcile": "pnpm --filter legacy-jobs reconcile",
+    "test:e2e": "pnpm --filter e2e-playwright test"
+  }
+}

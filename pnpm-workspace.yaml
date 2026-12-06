@@ -1,0 +1,4 @@
+packages:
+  - "apps/web-console"
+  - "legacy-jobs"
+  - "tests/e2e-playwright"

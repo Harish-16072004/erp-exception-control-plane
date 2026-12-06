@@ -1,0 +1,45 @@
+[project]
+name = "erp-exception-control-plane"
+version = "0.1.0"
+description = "Enterprise AI control plane for Order-to-Cash exception intelligence and AST-driven batch modernization"
+requires-python = ">=3.12"
+dependencies = [
+    "security-boundary",
+    "ast-modernizer",
+    "mcp-servers",
+    "orchestrator-api",
+    "psycopg[binary]>=3.2.0",
+    "pgvector>=0.3.6",
+    "python-dotenv>=1.0.1",
+]
+
+[tool.uv.workspace]
+members = [
+    "packages/security-boundary",
+    "packages/ast-modernizer",
+    "packages/mcp-servers",
+    "apps/orchestrator-api",
+]
+
+[tool.uv.sources]
+security-boundary = { workspace = true }
+ast-modernizer = { workspace = true }
+mcp-servers = { workspace = true }
+orchestrator-api = { workspace = true }
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "httpx>=0.28.0",
+    "ruff>=0.8.0",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"

@@ -1,0 +1,50 @@
+{
+  "verification_id": "ver-092e3c3d9d",
+  "mode": "local_twin_db",
+  "baseline_branch_id": "branch_legacy_baseline_ver-092e3c3d9d",
+  "candidate_branch_id": "branch_plpgsql_candidate_ver-092e3c3d9d",
+  "procedure_name": "reconcile_pending_grns_batch",
+  "ast_sha256": "39de340b9f9bdb749076c2f0b9f92164b8305d5b9358ccc5687a84b0cf2c28bc",
+  "legacy_queries_executed": 242162,
+  "legacy_elapsed_ms": 429498.3,
+  "legacy_peak_heap_mb": 50.4,
+  "plpgsql_queries_executed": 1,
+  "plpgsql_elapsed_ms": 3612.08,
+  "query_reduction_pct": 99.9996,
+  "speedup_factor": 118.91,
+  "zero_row_divergence": true,
+  "table_proofs": [
+    {
+      "table_name": "o2c_grn_ledger",
+      "baseline_row_count": 47510,
+      "candidate_row_count": 47510,
+      "a_except_b_count": 0,
+      "b_except_a_count": 0,
+      "baseline_checksum": 6104435688439112326,
+      "candidate_checksum": 6104435688439112326,
+      "is_equivalent": true
+    },
+    {
+      "table_name": "o2c_grn_staging",
+      "baseline_row_count": 50000,
+      "candidate_row_count": 50000,
+      "a_except_b_count": 0,
+      "b_except_a_count": 0,
+      "baseline_checksum": -7913947222978832046,
+      "candidate_checksum": -7913947222978832046,
+      "is_equivalent": true
+    },
+    {
+      "table_name": "o2c_gl_journal_entries",
+      "baseline_row_count": 47510,
+      "candidate_row_count": 47510,
+      "a_except_b_count": 0,
+      "b_except_a_count": 0,
+      "baseline_checksum": 1537369599990282140,
+      "candidate_checksum": 1537369599990282140,
+      "is_equivalent": true
+    }
+  ],
+  "branches_cleaned_up": true,
+  "error": null
+}

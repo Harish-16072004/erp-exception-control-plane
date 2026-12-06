@@ -1,0 +1,20 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mcp-servers"
+version = "0.1.0"
+description = "Specialized O2C diagnostic MCP servers: o2c-postgres-mcp, process-graph-mcp, and incident-vector-mcp"
+requires-python = ">=3.12"
+dependencies = [
+    "mcp>=1.2.0",
+    "networkx>=3.4.0",
+    "pgvector>=0.3.6",
+    "psycopg[binary]>=3.2.0",
+    "httpx>=0.28.0",
+    "security-boundary",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["mcp_servers"]

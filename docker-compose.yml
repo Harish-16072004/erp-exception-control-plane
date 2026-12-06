@@ -1,0 +1,41 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: erp-o2c-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: erp_admin
+      POSTGRES_PASSWORD: erp_secret
+      POSTGRES_DB: erp_o2c
+    ports:
+      - "5437:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U erp_admin -d erp_o2c"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  mock-3pl-webhook:
+    image: python:3.12-slim
+    container_name: erp-mock-3pl-webhook
+    working_dir: /app
+    command: >
+      sh -c "pip install --no-cache-dir fastapi uvicorn httpx &&
+      uvicorn main:app --host 0.0.0.0 --port 8010"
+    environment:
+      ORCHESTRATOR_API_URL: http://host.docker.internal:8000
+    ports:
+      - "8010:8010"
+    volumes:
+      - ./services/mock-3pl-webhook:/app:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  pgdata:
